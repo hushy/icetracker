@@ -39,6 +39,12 @@ jobs:
       
       - name: Build
         run: npm run build
+
+      - name: Test tournament planner
+        run: node --test tournoi/tests/model.test.mjs
+
+      - name: Add tournament planner (/tournoi/)
+        run: cp -r tournoi/app dist/tournoi
       
       - name: Setup Pages
         uses: actions/configure-pages@v4

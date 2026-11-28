@@ -17,4 +17,5 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run test:scoreboard
+      - run: node --test tournoi/tests/model.test.mjs
       - run: npm run build

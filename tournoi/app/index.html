@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Planning et chrono d’un tournoi de hockey sur glace pour les jeunes.">
+<title>Régie du tournoi</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body class="step-1">
+<div id="admin">
+  <header>
+    <strong id="header-title" class="header-title">Tournoi jeunes</strong>
+    <nav class="steps" aria-label="Étapes">
+      <button data-step="1"><span>1</span>Équipes</button>
+      <button data-step="2"><span>2</span>Planning</button>
+      <button data-step="3"><span>3</span>Direct</button>
+    </nav>
+    <div class="header-actions">
+      <button id="live-chip" class="live-chip" hidden></button>
+      <button id="display-btn">Écran public</button>
+      <button id="files-btn">Fichier</button>
+    </div>
+  </header>
+  <div id="ownership" class="notice" hidden>La régie est ouverte dans une autre fenêtre : ici, vous pouvez seulement consulter. <button id="take-control">Prendre la main</button></div>
+
+  <!-- Étape 1 -->
+  <section id="setup-page" class="page" aria-label="Étape 1 : tournoi et équipes">
+    <div class="card">
+      <h2>Écran public</h2>
+      <label class="title-field">Titre du tournoi<input id="tournament-title" maxlength="100"></label>
+      <div class="brand-slots">
+        <div class="slot" data-slot="logo0"><span class="slot-label">Logo de gauche</span><div class="slot-img"></div><div class="slot-actions"><button data-pick="logo0">Choisir</button><button data-clear="logo0">Retirer</button></div></div>
+        <div class="slot slot-center" data-slot="center"><span class="slot-label">Logo au centre de la glace</span><div class="slot-img"></div><div class="slot-actions"><button data-pick="center">Choisir</button><button data-clear="center">Retirer</button></div></div>
+        <div class="slot" data-slot="logo1"><span class="slot-label">Logo de droite</span><div class="slot-img"></div><div class="slot-actions"><button data-pick="logo1">Choisir</button><button data-clear="logo1">Retirer</button></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-heading"><h2>Équipes <span id="team-count" class="muted"></span></h2><button id="bulk-btn">Coller une liste</button></div>
+      <p class="muted small">Le logo s’affiche derrière le nom de l’équipe sur la glace. Pour les clubs connus, il est ajouté automatiquement ; cliquez sur un logo pour le changer.</p>
+      <div id="team-list" class="team-list"></div>
+      <form id="add-team-form" class="add-team"><input id="new-team" maxlength="60" placeholder="Nom de la nouvelle équipe" aria-label="Nouvelle équipe"><button class="primary" type="submit">Ajouter</button></form>
+    </div>
+    <div class="next-step"><button id="reset-btn-setup" class="danger-text">Nouveau tournoi (tout effacer)</button><button class="primary" data-goto="2">Étape 2 : planning →</button></div>
+  </section>
+
+  <!-- Étape 3 : régie -->
+  <section class="transport" id="transport" aria-label="Commandes du direct">
+    <div class="live-label"><span>À L’ÉCRAN</span><strong id="live-label">Aucun créneau</strong><small id="live-next"></small></div>
+    <div class="phase-label" id="phase-label">En attente</div>
+    <output id="clock">15:00</output>
+    <button id="run-btn" class="primary">Démarrer</button>
+    <button id="time-btn">Corriger le chrono</button>
+    <button id="phase-btn">Passer en pause</button>
+    <button id="horn-btn" class="horn-btn" title="Faire sonner la sirène maintenant">📣 Sirène</button>
+    <div class="auto-controls"><label><input type="checkbox" id="auto-advance" checked> Enchaîner automatiquement</label><label><input type="checkbox" id="horn-enabled"> Sirène quand le chrono arrive à 0</label><label class="inline-select">Sirène de changement <select id="horn-every"><option value="0">désactivée</option><option value="60">toutes les minutes</option><option value="90">toutes les 1 min 30</option><option value="120">toutes les 2 min</option><option value="150">toutes les 2 min 30</option><option value="180">toutes les 3 min</option><option value="240">toutes les 4 min</option><option value="300">toutes les 5 min</option><option value="420">toutes les 7 min</option><option value="600">toutes les 10 min</option></select></label></div>
+  </section>
+
+  <!-- Étapes 2 et 3 -->
+  <section id="plan-page" class="page">
+    <div id="plan-toolbar" class="toolbar">
+      <h1>Planning de la journée <span id="event-count"></span></h1>
+      <div><label class="inline-field">Début<input id="plan-start" type="time" required></label><button id="day-btn">Créer les créneaux</button><button id="paste-btn">Coller depuis un tableur</button><button id="add-btn">Ajouter un créneau</button></div>
+    </div>
+    <div id="work-area" class="work-area">
+      <section id="schedule-panel" aria-label="Planning des créneaux">
+        <div class="table-scroll"><table><thead><tr><th scope="col">Créneau</th><th scope="col">Horaire</th><th scope="col">Jeu / pause (min)</th><th scope="col">Zone A</th><th scope="col">Zone B</th><th scope="col">Zone C</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody id="schedule"></tbody></table></div>
+        <p class="table-note">Les changements sur la ligne « À l’écran » apparaissent tout de suite sur l’écran public, sans arrêter le chrono. Avec 2 matchs, chacun se joue sur une demi-glace. « + Surfaçage » entre deux lignes ajoute un surfaçage (sans pause avant ni après) ; le bouton × le supprime.</p>
+      </section>
+      <aside id="placement-panel">
+        <div class="placement-heading"><div><span id="preview-status">APERÇU</span><h2 id="preview-label">Créneau 1</h2><p id="preview-time"></p></div><button id="show-event" class="primary">Afficher</button></div>
+        <div id="rink-editor"></div>
+        <p class="placement-help">Choisissez les équipes dans les listes. Glissez une équipe sur une autre pour les échanger, ou le titre d’une zone pour déplacer tout le match.</p>
+        <div class="placement-options"><label>Matchs<select id="selected-count"><option value="2">2 · demi-glace</option><option value="3">3 · tiers de glace</option></select></label><label>Jeu (min)<input id="selected-game" type="number" min="1" max="180"></label><label>Pause après (min)<input id="selected-break" type="number" min="0" max="60"></label></div>
+        <div id="resurface-options" class="placement-options"><label>Durée du surfaçage (min)<input id="resurface-minutes" type="number" min="1" max="180"></label></div><div id="event-errors" role="status"></div>
+        <label class="event-label-field">Nom du créneau (facultatif)<input id="event-label" maxlength="80" placeholder="Ex. : Poule A · tour 1"></label>
+        <div class="placement-actions"><button id="duplicate-btn">Dupliquer</button><button id="move-up-btn">Monter</button><button id="move-down-btn">Descendre</button><button id="delete-btn" class="danger-text">Supprimer</button></div>
+      </aside>
+    </div>
+    <section id="upcoming-panel" aria-label="Créneaux à venir"><h2>À venir</h2><div id="upcoming"></div></section>
+    <div class="next-step" id="plan-next"><button class="primary" data-goto="3">Étape 3 : direct →</button></div>
+  </section>
+  <footer><span id="save-status">Enregistré dans ce navigateur</span><span>Régie et écran public : même ordinateur, même navigateur.</span></footer>
+</div>
+
+<div id="public" hidden>
+  <div class="public-header"><div id="public-logo1" class="public-logo"></div><h1 id="public-title"></h1><div id="public-logo2" class="public-logo"></div></div>
+  <div class="public-clock-row"><div class="public-event"><h2 id="public-event"></h2><span id="public-next"></span></div><output id="public-clock">15:00</output><strong id="public-phase">EN ATTENTE</strong></div>
+  <div id="public-rink"></div>
+  <div id="connection-warning" role="status" hidden>Régie déconnectée · chrono figé</div>
+  <div class="public-tools"><button id="fullscreen-btn">Plein écran</button><a href="./">Régie</a></div>
+</div>
+
+<dialog id="logo-dialog"><div class="dialog-heading"><h2 id="logo-dialog-title">Choisir un logo</h2><button type="button" data-close aria-label="Fermer">×</button></div>
+  <div class="logo-actions"><label class="upload-btn">Importer une image…<input id="logo-upload" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden></label><button id="logo-none">Aucun logo</button></div>
+  <div id="logo-grid" class="logo-grid"></div></dialog>
+
+<dialog id="bulk-dialog"><form id="bulk-form"><div class="dialog-heading"><h2>Coller une liste d’équipes</h2><button type="button" data-close aria-label="Fermer">×</button></div>
+  <p>Une équipe par ligne. Une équipe déjà présente garde ses matchs. Modifier une ligne renomme l’équipe. Effacer une ligne retire l’équipe de tous ses matchs.</p>
+  <textarea id="team-names" rows="10" spellcheck="false" aria-label="Noms des équipes"></textarea>
+  <p id="team-changes" class="hint" role="status"></p>
+  <div class="dialog-footer"><button type="button" data-close>Annuler</button><button class="primary" type="submit">Appliquer</button></div></form></dialog>
+
+<dialog id="day-dialog"><form id="day-form"><div class="dialog-heading"><h2>Créer les créneaux de la journée</h2><button type="button" data-close aria-label="Fermer">×</button></div>
+  <div class="form-grid"><label>Début<input id="day-start" type="time" required value="09:00"></label><label>Fin au plus tard<input id="day-end" type="time" required value="17:00"></label><label>Durée de jeu (min)<input id="day-game" type="number" min="1" max="180" value="15" required></label><label>Pause entre créneaux (min)<input id="day-break" type="number" min="0" max="60" value="1" required></label><label>Matchs simultanés<select id="day-count"><option value="3">3 matchs (tiers de glace)</option><option value="2">2 matchs (demi-glace)</option></select></label></div>
+  <label class="check-label"><input type="checkbox" id="day-fill" checked> Répartir les équipes automatiquement</label>
+  <p id="day-summary" class="summary"></p>
+  <p>Le planning actuel sera remplacé et le chrono arrêté. Les équipes sont conservées.</p>
+  <div class="dialog-footer"><button type="button" data-close>Annuler</button><button class="primary" type="submit">Créer les créneaux</button></div></form></dialog>
+
+<dialog id="paste-dialog"><form id="paste-form"><div class="dialog-heading"><h2>Coller les matchs depuis un tableur</h2><button type="button" data-close aria-label="Fermer">×</button></div>
+  <p>Une ligne par créneau, avec 4 ou 6 équipes. Copiez les colonnes depuis un tableur, ou séparez les noms par des points-virgules.</p>
+  <p class="hint">Rouen ; Amiens ; Cergy ; Meudon ; Reims ; Caen<br>Les noms vont par paires : zone A, puis zone B, puis zone C.</p>
+  <textarea id="fixtures-text" rows="10" aria-label="Matchs à coller" required spellcheck="false"></textarea>
+  <p>Durée de chaque créneau : <strong id="paste-duration"></strong>. Le planning actuel sera remplacé et le chrono arrêté. Les nouvelles équipes sont ajoutées à la liste.</p>
+  <div class="dialog-footer"><button type="button" data-close>Annuler</button><button class="primary" type="submit">Remplacer le planning</button></div></form></dialog>
+
+<dialog id="time-dialog"><form id="time-form"><div class="dialog-heading"><h2>Corriger le chrono</h2><button type="button" data-close aria-label="Fermer">×</button></div>
+  <p>Indiquez le temps restant du jeu, de la pause ou du surfaçage en cours. Le chrono reste en marche ou arrêté, comme avant.</p>
+  <div class="form-grid"><label>Minutes<input id="time-min" type="number" min="0" max="180" required></label><label>Secondes<input id="time-sec" type="number" min="0" max="59" required></label></div>
+  <div class="dialog-footer"><button type="button" data-close>Annuler</button><button type="submit" class="primary">Appliquer</button></div></form></dialog>
+
+<dialog id="confirm-dialog"><div class="dialog-heading"><h2 id="confirm-title"></h2><button type="button" data-close aria-label="Fermer">×</button></div><div id="confirm-body"></div><div class="dialog-footer"><button data-close>Annuler</button><button id="confirm-btn" class="primary">Confirmer</button></div></dialog>
+
+<dialog id="files-dialog"><div class="dialog-heading"><h2>Fichier</h2><button data-close aria-label="Fermer">×</button></div>
+  <div class="file-actions"><button id="export-json">Télécharger une sauvegarde</button><button id="import-json">Restaurer une sauvegarde</button><button id="export-tsv">Exporter le planning (tableur)</button><button id="test-horn">Tester la sirène</button><button id="reset-btn" class="danger-text">Nouveau tournoi (tout effacer)</button></div>
+  <input id="backup-file" type="file" accept="application/json" hidden>
+  <p class="hint">Tout est enregistré dans ce navigateur. Téléchargez une sauvegarde avant d’effacer les données du navigateur ou de changer d’ordinateur.</p></dialog>
+
+<div id="toast" role="status" hidden></div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
