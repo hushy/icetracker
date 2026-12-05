@@ -284,7 +284,7 @@ async function readImage(file, maxW = 512, maxH = 512) {
 }
 // Logo picker shared by team logos and the two tournament logos.
 let logoTarget = null;
-$('logo-grid').innerHTML = `<button class="logo-choice" data-src="assets/ffhg.png"><img src="assets/ffhg.png" alt=""><span>FFHG</span></button>` + CLUBS.map(f => `<button class="logo-choice" data-src="assets/${f}.png"><img src="assets/${f}.png" alt="" loading="lazy"><span>${esc(clubLabel(f))}</span></button>`).join('') + NHL.map(f => `<button class="logo-choice" data-src="assets/nhl-${f}.png"><img src="assets/nhl-${f}.png" alt="" loading="lazy"><span>${esc(clubLabel(f))} (NHL)</span></button>`).join('');
+$('logo-grid').innerHTML = `<button class="logo-choice" data-src="assets/ffhg.png"><img src="assets/ffhg.png" alt=""><span>FFHG</span></button><button class="logo-choice" data-src="assets/ffhg-u9.png"><img src="assets/ffhg-u9.png" alt=""><span>FFHG · Label Hockey U9</span></button>` + CLUBS.map(f => `<button class="logo-choice" data-src="assets/${f}.png"><img src="assets/${f}.png" alt="" loading="lazy"><span>${esc(clubLabel(f))}</span></button>`).join('') + NHL.map(f => `<button class="logo-choice" data-src="assets/nhl-${f}.png"><img src="assets/nhl-${f}.png" alt="" loading="lazy"><span>${esc(clubLabel(f))} (NHL)</span></button>`).join('');
 function setLogo(src) {
   if (!own() || !logoTarget) return;
   if (logoTarget === 'center') state.centerLogo = src;

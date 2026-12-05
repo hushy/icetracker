@@ -6,6 +6,10 @@ Initial assets retrieved 5 September 2026; wider Nord-Est club directory checked
 
 `dist/assets/ffhg.png` — Fédération Française de Hockey sur Glace shield, downloaded 28 November 2026 from https://www.hockeyfrance.com/wp-content/themes/ffhglace/assets/images/logo-ffhglace-carre-1.png (linked from the federation's Tournoi des Petites Crosses article). Used as the default centre-ice logo for an FFHG tournament; the mark belongs to the FFHG.
 
+## FFHG « Label Hockey U9 » badge
+
+`app/assets/ffhg-u9.png` — the federation's Hockey U9 label badge, downloaded 5 December 2026 from https://www.hockeyfrance.com/wp-content/uploads/2013/09/images_D%C3%A9couvrir_Labels_FFHG_LABEL_u9.png (same badge as in the FFHG labels guide), trimmed and resized to 640 px. Centre-ice logo of the Tournoi des Petits Loups 2026 configuration; the mark belongs to the FFHG.
+
 ## Team logos for the Tournoi des Petits Loups
 
 `app/assets/nhl-*.png` — the 12 NHL franchise logos used as team names in the Tournoi des Petits Loups 2026 (Montréal Ext. and Montréal Dom. share the Canadiens logo). Downloaded 5 December 2026 from the NHL's public logo server (`https://assets.nhle.com/logos/nhl/svg/<TEAM>_light.svg`), converted to PNG. These marks belong to the NHL and its clubs; they are used here only to identify the youth teams named after them, with no endorsement claimed.

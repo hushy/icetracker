@@ -78,7 +78,7 @@ function day(key, label, start, text) {
 }
 
 const state = {
-  version: 4, title: 'Tournoi des Petits Loups', logos: ['', ''], centerLogo: 'assets/ffhg.png',
+  version: 4, title: 'Tournoi des Petits Loups', logos: ['', ''], centerLogo: 'assets/ffhg-u9.png',
   teams: TEAMS.map(([key, name, logo]) => ({ id: 't-' + key, name, logo: `assets/nhl-${logo || key}.png` })),
   days: [day('sam', 'Samedi 5 décembre', 14 * 60 + 30, SATURDAY), day('dim', 'Dimanche 6 décembre', 10 * 60 + 10, SUNDAY)],
   day: 0, autoAdvance: true, horn: true, hornEvery: 0,
