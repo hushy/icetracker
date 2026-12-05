@@ -1,0 +1,1403 @@
+{
+ "version": 4,
+ "title": "Tournoi des Petits Loups",
+ "logos": [
+  "",
+  ""
+ ],
+ "centerLogo": "assets/ffhg.png",
+ "teams": [
+  {
+   "id": "t-pittsburgh",
+   "name": "Pittsburgh",
+   "logo": "assets/nhl-pittsburgh.png"
+  },
+  {
+   "id": "t-anaheim",
+   "name": "Anaheim",
+   "logo": "assets/nhl-anaheim.png"
+  },
+  {
+   "id": "t-chicago",
+   "name": "Chicago",
+   "logo": "assets/nhl-chicago.png"
+  },
+  {
+   "id": "t-boston",
+   "name": "Boston",
+   "logo": "assets/nhl-boston.png"
+  },
+  {
+   "id": "t-florida",
+   "name": "Florida",
+   "logo": "assets/nhl-florida.png"
+  },
+  {
+   "id": "t-buffalo",
+   "name": "Buffalo",
+   "logo": "assets/nhl-buffalo.png"
+  },
+  {
+   "id": "t-colorado",
+   "name": "Colorado",
+   "logo": "assets/nhl-colorado.png"
+  },
+  {
+   "id": "t-toronto",
+   "name": "Toronto",
+   "logo": "assets/nhl-toronto.png"
+  },
+  {
+   "id": "t-montreal-ext",
+   "name": "Montréal Ext.",
+   "logo": "assets/nhl-montreal.png"
+  },
+  {
+   "id": "t-montreal-dom",
+   "name": "Montréal Dom.",
+   "logo": "assets/nhl-montreal.png"
+  },
+  {
+   "id": "t-detroit",
+   "name": "Detroit",
+   "logo": "assets/nhl-detroit.png"
+  },
+  {
+   "id": "t-vegas",
+   "name": "Vegas",
+   "logo": "assets/nhl-vegas.png"
+  },
+  {
+   "id": "t-san-jose",
+   "name": "San Jose",
+   "logo": "assets/nhl-san-jose.png"
+  }
+ ],
+ "days": [
+  {
+   "id": "sam",
+   "label": "Samedi 5 décembre",
+   "settings": {
+    "start": 870,
+    "end": 1440,
+    "gameMinutes": 15,
+    "breakMinutes": 4,
+    "count": 2
+   },
+   "events": [
+    {
+     "id": "sam-01",
+     "label": "",
+     "gameMinutes": 15,
+     "breakMinutes": 4,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "t-pittsburgh",
+        "t-anaheim"
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "t-chicago",
+        "t-boston"
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sam-02",
+     "label": "",
+     "gameMinutes": 15,
+     "breakMinutes": 4,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "t-florida",
+        "t-buffalo"
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "t-colorado",
+        "t-toronto"
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sam-03",
+     "label": "",
+     "gameMinutes": 15,
+     "breakMinutes": 4,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "t-montreal-ext",
+        "t-montreal-dom"
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "t-detroit",
+        "t-vegas"
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sam-04",
+     "label": "",
+     "gameMinutes": 15,
+     "breakMinutes": 4,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "t-detroit",
+        "t-boston"
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "t-pittsburgh",
+        "t-toronto"
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sam-05",
+     "label": "",
+     "gameMinutes": 15,
+     "breakMinutes": 4,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "t-chicago",
+        "t-colorado"
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "t-vegas",
+        "t-buffalo"
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sam-06",
+     "label": "",
+     "gameMinutes": 15,
+     "breakMinutes": 4,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "t-san-jose",
+        "t-montreal-ext"
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "t-montreal-dom",
+        "t-florida"
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sam-surf-1",
+     "label": "",
+     "gameMinutes": 15,
+     "breakMinutes": 0,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "",
+        ""
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "",
+        ""
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ],
+     "kind": "resurface"
+    },
+    {
+     "id": "sam-07",
+     "label": "",
+     "gameMinutes": 15,
+     "breakMinutes": 4,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "t-montreal-dom",
+        "t-toronto"
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "t-detroit",
+        "t-buffalo"
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sam-08",
+     "label": "",
+     "gameMinutes": 15,
+     "breakMinutes": 4,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "t-pittsburgh",
+        "t-vegas"
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "t-florida",
+        "t-colorado"
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sam-09",
+     "label": "",
+     "gameMinutes": 15,
+     "breakMinutes": 4,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "t-anaheim",
+        "t-san-jose"
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "t-montreal-ext",
+        "t-chicago"
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sam-10",
+     "label": "",
+     "gameMinutes": 15,
+     "breakMinutes": 4,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "t-montreal-ext",
+        "t-buffalo"
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "t-montreal-dom",
+        "t-colorado"
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sam-11",
+     "label": "",
+     "gameMinutes": 15,
+     "breakMinutes": 4,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "t-detroit",
+        "t-florida"
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "t-chicago",
+        "t-vegas"
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sam-12",
+     "label": "",
+     "gameMinutes": 15,
+     "breakMinutes": 4,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "t-boston",
+        "t-anaheim"
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "t-san-jose",
+        "t-pittsburgh"
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sam-surf-2",
+     "label": "",
+     "gameMinutes": 15,
+     "breakMinutes": 0,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "",
+        ""
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "",
+        ""
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ],
+     "kind": "resurface"
+    },
+    {
+     "id": "sam-13",
+     "label": "",
+     "gameMinutes": 15,
+     "breakMinutes": 4,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "t-san-jose",
+        "t-colorado"
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "t-montreal-ext",
+        "t-vegas"
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sam-14",
+     "label": "",
+     "gameMinutes": 15,
+     "breakMinutes": 4,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "t-montreal-dom",
+        "t-chicago"
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "t-pittsburgh",
+        "t-florida"
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sam-15",
+     "label": "",
+     "gameMinutes": 15,
+     "breakMinutes": 4,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "t-toronto",
+        "t-boston"
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "t-anaheim",
+        "t-detroit"
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sam-16",
+     "label": "",
+     "gameMinutes": 15,
+     "breakMinutes": 4,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "t-anaheim",
+        "t-vegas"
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "t-san-jose",
+        "t-florida"
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sam-17",
+     "label": "",
+     "gameMinutes": 15,
+     "breakMinutes": 4,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "t-montreal-ext",
+        "t-pittsburgh"
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "t-detroit",
+        "t-chicago"
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sam-18",
+     "label": "",
+     "gameMinutes": 15,
+     "breakMinutes": 4,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "t-buffalo",
+        "t-toronto"
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "t-boston",
+        "t-montreal-dom"
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ]
+    }
+   ],
+   "live": {
+    "eventId": "sam-01",
+    "phase": "game",
+    "remainingMs": 900000,
+    "endAt": null,
+    "running": false
+   }
+  },
+  {
+   "id": "dim",
+   "label": "Dimanche 6 décembre",
+   "settings": {
+    "start": 610,
+    "end": 1440,
+    "gameMinutes": 15,
+    "breakMinutes": 4,
+    "count": 2
+   },
+   "events": [
+    {
+     "id": "dim-01",
+     "label": "",
+     "gameMinutes": 15,
+     "breakMinutes": 4,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "t-boston",
+        "t-florida"
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "t-anaheim",
+        "t-chicago"
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dim-02",
+     "label": "",
+     "gameMinutes": 15,
+     "breakMinutes": 4,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "t-san-jose",
+        "t-detroit"
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "t-montreal-dom",
+        "t-pittsburgh"
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dim-03",
+     "label": "",
+     "gameMinutes": 15,
+     "breakMinutes": 4,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "t-colorado",
+        "t-buffalo"
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "t-toronto",
+        "t-montreal-ext"
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dim-04",
+     "label": "",
+     "gameMinutes": 15,
+     "breakMinutes": 4,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "t-toronto",
+        "t-chicago"
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "t-boston",
+        "t-pittsburgh"
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dim-05",
+     "label": "",
+     "gameMinutes": 15,
+     "breakMinutes": 4,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "t-anaheim",
+        "t-montreal-dom"
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "t-montreal-ext",
+        "t-detroit"
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dim-06",
+     "label": "",
+     "gameMinutes": 15,
+     "breakMinutes": 4,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "t-vegas",
+        "t-colorado"
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "t-buffalo",
+        "t-san-jose"
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dim-surf-1",
+     "label": "Surfaçage et pause déjeuner",
+     "gameMinutes": 90,
+     "breakMinutes": 0,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "",
+        ""
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "",
+        ""
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ],
+     "kind": "resurface"
+    },
+    {
+     "id": "dim-07",
+     "label": "",
+     "gameMinutes": 15,
+     "breakMinutes": 4,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "t-buffalo",
+        "t-pittsburgh"
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "t-toronto",
+        "t-detroit"
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dim-08",
+     "label": "",
+     "gameMinutes": 15,
+     "breakMinutes": 4,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "t-boston",
+        "t-montreal-ext"
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "t-san-jose",
+        "t-montreal-dom"
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dim-09",
+     "label": "",
+     "gameMinutes": 15,
+     "breakMinutes": 4,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "t-florida",
+        "t-vegas"
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "t-colorado",
+        "t-anaheim"
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dim-10",
+     "label": "",
+     "gameMinutes": 15,
+     "breakMinutes": 4,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "t-colorado",
+        "t-detroit"
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "t-buffalo",
+        "t-montreal-dom"
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dim-11",
+     "label": "",
+     "gameMinutes": 15,
+     "breakMinutes": 4,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "t-toronto",
+        "t-san-jose"
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "t-anaheim",
+        "t-montreal-ext"
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dim-12",
+     "label": "",
+     "gameMinutes": 15,
+     "breakMinutes": 4,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "t-chicago",
+        "t-florida"
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "t-vegas",
+        "t-boston"
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dim-surf-2",
+     "label": "",
+     "gameMinutes": 15,
+     "breakMinutes": 0,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "",
+        ""
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "",
+        ""
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ],
+     "kind": "resurface"
+    },
+    {
+     "id": "dim-13",
+     "label": "",
+     "gameMinutes": 15,
+     "breakMinutes": 4,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "t-vegas",
+        "t-montreal-dom"
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "t-colorado",
+        "t-montreal-ext"
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dim-14",
+     "label": "",
+     "gameMinutes": 15,
+     "breakMinutes": 4,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "t-buffalo",
+        "t-anaheim"
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "t-boston",
+        "t-san-jose"
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dim-15",
+     "label": "",
+     "gameMinutes": 15,
+     "breakMinutes": 4,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "t-pittsburgh",
+        "t-chicago"
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "t-florida",
+        "t-toronto"
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dim-16",
+     "label": "",
+     "gameMinutes": 15,
+     "breakMinutes": 4,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "t-florida",
+        "t-montreal-ext"
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "t-vegas",
+        "t-san-jose"
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dim-17",
+     "label": "",
+     "gameMinutes": 15,
+     "breakMinutes": 4,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "t-colorado",
+        "t-boston"
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "t-toronto",
+        "t-anaheim"
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dim-surf-3",
+     "label": "",
+     "gameMinutes": 15,
+     "breakMinutes": 0,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "",
+        ""
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "",
+        ""
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ],
+     "kind": "resurface"
+    },
+    {
+     "id": "dim-18",
+     "label": "",
+     "gameMinutes": 15,
+     "breakMinutes": 4,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "t-detroit",
+        "t-pittsburgh"
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "t-chicago",
+        "t-buffalo"
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dim-19",
+     "label": "",
+     "gameMinutes": 15,
+     "breakMinutes": 4,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "t-chicago",
+        "t-san-jose"
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "t-florida",
+        "t-anaheim"
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dim-20",
+     "label": "",
+     "gameMinutes": 15,
+     "breakMinutes": 4,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "t-vegas",
+        "t-toronto"
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "t-buffalo",
+        "t-boston"
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dim-21",
+     "label": "",
+     "gameMinutes": 15,
+     "breakMinutes": 4,
+     "zones": [
+      {
+       "enabled": true,
+       "teams": [
+        "t-montreal-dom",
+        "t-detroit"
+       ]
+      },
+      {
+       "enabled": true,
+       "teams": [
+        "t-pittsburgh",
+        "t-colorado"
+       ]
+      },
+      {
+       "enabled": false,
+       "teams": [
+        "",
+        ""
+       ]
+      }
+     ]
+    }
+   ],
+   "live": {
+    "eventId": "dim-01",
+    "phase": "game",
+    "remainingMs": 900000,
+    "endAt": null,
+    "running": false
+   }
+  }
+ ],
+ "day": 0,
+ "autoAdvance": true,
+ "horn": true,
+ "hornEvery": 0
+}

@@ -2,9 +2,11 @@
 
 Live: **https://hushy.github.io/icetracker/tournoi/** — public screen: https://hushy.github.io/icetracker/tournoi/?display=1
 
+Second address, same app and same data (same browser): **https://hushy.github.io/icetracker/petits-loups/** — public screen: https://hushy.github.io/icetracker/petits-loups/?display=1
+
 Youth-tournament variant of IceTracker (cross-ice games, 2 or 3 at a time, one shared clock). Plain static files in `app/`; deployed by the repository's GitHub Pages workflow, which copies `app/` to `/tournoi/` next to the scoreboard.
 
-Static operator UI and synchronized public rink display. Prepare a complete day of events; each event has two or three simultaneous games, with one team pair per ice zone.
+Static operator UI and synchronized public rink display. Prepare one or more days of events (tabs above the planning: add, rename, delete a day; the selected day is the one on the public screen, and each day keeps its own clock position); each event has two or three simultaneous games, with one team pair per ice zone.
 
 ## Run
 
@@ -16,7 +18,7 @@ UI text was reviewed by a native-French pass (28 Nov 2026): « créneau » = a s
 
 ## Steps
 
-A new tournament starts empty (no teams, no events). **Nouveau tournoi** (bottom of step 1, also under Fichier) clears everything again, with undo.
+The first time the app opens in a browser it loads the **Tournoi des Petits Loups 2026** configuration (`app/presets/petits-loups-2026.json`, generated from the official planning PDF by `tools/petits-loups-2026.mjs`): 13 teams with their logos, Saturday 5 Dec 14:30–20:30 and Sunday 6 Dec 10:10–18:33, 2 games per slot (Patinoire A = zone A, Patinoire B = zone B), 15 min of play + 4 min between slots, resurfacings and the Sunday lunch break, end-of-clock siren on. A new tournament starts empty (no teams, no events). **Nouveau tournoi** (bottom of step 1, also under Fichier) clears everything again, with undo.
 
 1. **Équipes** — tournament title, the two side logos and the centre-ice logo (FFHG by default) for the public screen; the team list. Rename a team in place (updates every match, live included), add one with the field below the list, or remove one (its places become "à définir"). Clicking a team's logo opens a picker of the bundled club logos or an image upload. Known club names (e.g. "Rouen U11", "Évry-Viry") get their logo automatically. **Coller une liste** replaces the list in one go; unchanged names keep their matches and the dialog lists every rename/removal first.
 2. **Planning** — one table for the day: each row is an event with 2 or 3 games. **Début** shifts all planned times; **Créer les créneaux** builds the day (game/break length, 2 or 3 games, optional automatic distribution of teams); **Coller des rencontres** imports rows of 4 or 6 names from a spreadsheet. Select a row to edit its placement on the rink (drag a team onto another to swap, drag a zone heading to move a whole match, ⇅ Permuter). **Afficher** puts the selected event on the public screen, clock paused.
@@ -43,9 +45,11 @@ Open **Écran public**, move that window to the second monitor, and activate ful
 
 A second operator window is read-only until **Prendre la main** transfers control and pauses the clock. Closing or reloading the operator pauses its saved state.
 
-**Fichier** exports/restores a validated JSON backup with the entire day, names, logos and live position, and exports TSV for a spreadsheet. Restore pauses the clock. When pasting from an exported spreadsheet, copy only the four or six team columns, without the header.
+**Configuration complète** (step 1) and **Fichier**: **Exporter la configuration** downloads one JSON file with everything (title, logos including uploaded images, teams, every day and its planning, siren settings, clock position); **Importer une configuration** loads such a file after a summary and confirmation (undo offered); **Charger le Tournoi des Petits Loups 2026** reloads the default. Older one-day backups import as a single day. **Exporter le planning (tableur)** writes every day to TSV. Restore pauses the clock. When pasting from an exported spreadsheet, copy only the four or six team columns, without the header.
 
-The application stores data locally under `icetracker-day-v3`. The previous edition's storage is retained separately. Uploads are resized on this device. There are no external font requests. Clear browser storage only after exporting your tournament.
+The application stores data locally under `icetracker-weekend-v4`. Earlier versions' storage (`icetracker-day-v3`) is left untouched.
+
+**Updates and caching.** GitHub Pages lets browsers cache files for 10 minutes. The deploy stamps the commit id into every file URL (`app.js?v=…`), so a page never mixes old and new code, and writes `version.json`; an open operator page checks it every 2 minutes and shows « Une nouvelle version … Recharger ». Reloading stops the clock, so do it between slots, then reload the public screen. Uploads are resized on this device. There are no external font requests. Clear browser storage only after exporting your tournament.
 
 ## Verification
 

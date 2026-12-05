@@ -1,23 +1,26 @@
 import {
-  STORAGE_KEY, LEASE_KEY, CLUBS, clubLabel, suggestLogo, normalizeZones, clone, uid, remaining, timeText, minuteText,
+  STORAGE_KEY, LEASE_KEY, CHANNEL, CLUBS, NHL, cloneState, newDay, clubLabel, suggestLogo, normalizeZones, clone, uid, remaining, timeText, minuteText,
   emptyEvent, isResurface, resurfaceEvent, gapAfter, plannedTimes, eventErrors, createDay, initialState, matchTeams, liveIndex, displayEvent, loadEvent,
   setRemaining, resizeEvent, toggleLive, advanceLive, validate, parseFixtures,
-} from './model.js';
+} from './model.js?v=__VERSION__';
 
 const $ = id => document.getElementById(id);
 const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const letter = z => String.fromCharCode(65 + z);
 const publicMode = new URLSearchParams(location.search).get('display') === '1';
 const sessionId = uid();
+// Replaced by the commit id when deployed (see .github/workflows/deploy.yml); version.json tells open pages a newer one is online.
+const VERSION = '__VERSION__';
+const PRESET = 'presets/petits-loups-2026.json';
 
-let state = initialState(), isOwner = false, lastSeen = 0, lastSnapshotMs = 0, selectedId = null, channel, storageProblem = false, toastTimeout;
+let state = initialState(), firstRun = false, isOwner = false, lastSeen = 0, lastSnapshotMs = 0, selectedId = null, channel, storageProblem = false, toastTimeout;
 let step = 1;
 try { step = Number(sessionStorage.getItem('icetracker-step')) || 1; } catch {}
-try { const saved = localStorage.getItem(STORAGE_KEY); if (saved) state = validate(JSON.parse(saved)); } catch { storageProblem = true; }
+try { const saved = localStorage.getItem(STORAGE_KEY); if (saved) state = validate(JSON.parse(saved)); else firstRun = true; } catch { storageProblem = true; }
 if (!state.live.eventId && state.events.length) loadEvent(state, state.events[0].id);
 selectedId = state.live.eventId || state.events[0]?.id;
 lastSnapshotMs = remaining(state.live);
-try { channel = new BroadcastChannel('icetracker-day-v3'); } catch {}
+try { channel = new BroadcastChannel(CHANNEL); } catch {}
 
 /* ---------- ownership and sync ---------- */
 function lease() { try { return JSON.parse(localStorage.getItem(LEASE_KEY) || 'null'); } catch { return null; } }
@@ -66,13 +69,14 @@ function toast(text, undo) {
   t.hidden = false; clearTimeout(toastTimeout); toastTimeout = setTimeout(() => t.hidden = true, undo ? 12000 : 5000);
 }
 function pauseClock(s = state) { s.live.remainingMs = remaining(s.live); s.live.running = false; s.live.endAt = null; }
-function snapshot() { const old = clone(state); pauseClock(old); return old; }
+function snapshot() { const old = cloneState(state); pauseClock(old); return old; }
 const eventName = (e, i = state.events.indexOf(e)) => !e ? '' : e.label || (isResurface(e) ? 'Surfaçage' : `Créneau ${state.events.slice(0, i + 1).filter(x => !isResurface(x)).length}`);
 const selectedEvent = () => state.events.find(e => e.id === selectedId);
 const team = id => state.teams.find(t => t.id === id);
 const teamName = id => team(id)?.name || 'À définir';
 const nextEvent = () => state.events[liveIndex(state) + 1];
-const matchCount = id => state.events.reduce((n, e) => n + e.zones.filter(z => z.enabled && z.teams.includes(id)).length, 0);
+const allEvents = () => state.days.flatMap(d => d.events);
+const matchCount = id => allEvents().reduce((n, e) => n + e.zones.filter(z => z.enabled && z.teams.includes(id)).length, 0);
 const logoImg = (src, cls = '') => src ? `<img class="${cls}" src="${esc(src)}" alt="">` : '';
 function commit() { save(); render(); }
 
@@ -95,7 +99,7 @@ function selectHTML(e, z, side, source = 'table') {
 function rinkHTML(e, editable) {
   if (!e) return '<div class="public-idle">Aucun match pour le moment</div>';
   const center = state.centerLogo ? `<img class="center-logo" src="${esc(state.centerLogo)}" alt="">` : '';
-  if (isResurface(e)) return `<div class="rink is-resurface">${markings}${center}<div class="resurface-label">SURFAÇAGE<small>${e.gameMinutes} min</small></div></div>`;
+  if (isResurface(e)) return `<div class="rink is-resurface">${markings}${center}<div class="resurface-label ${(e.label || '').length > 12 ? 'is-long' : ''}">${esc((e.label || 'Surfaçage').toLocaleUpperCase('fr'))}<small>${e.gameMinutes} min</small></div></div>`;
   const zones = e.zones.map((z, i) => ({ ...z, i })).filter(z => z.enabled);
   const ids = zones.flatMap(z => z.teams);
   return `<div class="rink games-${zones.length}">${markings}${center}<div class="rink-zones">${zones.map(zone => {
@@ -137,6 +141,13 @@ function renderSetup() {
       <button class="remove-team" data-remove="${esc(t.id)}" aria-label="Supprimer ${esc(t.name)}">×</button></div>`;
   }).join('') : '<p class="muted">Aucune équipe. Ajoutez-en ci-dessous ou collez une liste.</p>';
 }
+function renderDays() {
+  const day = state.days[state.day];
+  $('day-tabs').innerHTML = state.days.map((d, i) => `<button class="day-tab ${i === state.day ? 'active' : ''}" data-day="${i}" aria-pressed="${i === state.day}">${esc(d.label || `Jour ${i + 1}`)}${i === state.day ? '' : `<small>${d.live.eventId && d.live.eventId !== d.events[0]?.id ? 'en cours' : ''}</small>`}</button>`).join('');
+  if (document.activeElement !== $('day-label')) $('day-label').value = day.label;
+  $('delete-day-btn').disabled = state.days.length < 2 || !isOwner;
+  $('add-day-btn').disabled = state.days.length >= 7 || !isOwner;
+}
 function renderSchedule() {
   const times = plannedTimes(state), shown = displayEvent(state)?.id;
   const nGames = state.events.filter(e => !isResurface(e)).length, nRes = state.events.length - nGames;
@@ -152,7 +163,7 @@ function renderSchedule() {
         <td><button class="event-number" data-select="${esc(e.id)}">${esc(eventName(e, i))}${live ? '<small class="live-badge">À l’écran</small>' : ''}</button></td>
         <td class="planned-time">${minuteText(times[i].start)}<small>${minuteText(times[i].end)}</small></td>
         <td><div class="duration-cell"><input type="number" min="1" max="180" value="${e.gameMinutes}" data-duration="${esc(e.id)}" data-kind="gameMinutes" data-focus="game-${esc(e.id)}" aria-label="Durée du surfaçage (minutes)"><span>min</span></div></td>
-        <td colspan="3" class="resurface-cell">Surfaçage de la glace</td>
+        <td colspan="3" class="resurface-cell">${esc(e.label || 'Surfaçage de la glace')}</td>
         <td><button class="row-delete" data-delete="${esc(e.id)}" title="Supprimer ce surfaçage" aria-label="Supprimer ce surfaçage">×</button></td></tr>`;
     }
     const errors = eventErrors(e, state.teams), live = shown === e.id, all = e.zones.every(z => z.enabled);
@@ -192,7 +203,7 @@ function renderPlacement() {
 function renderUpcoming() {
   const start = Math.max(0, state.events.indexOf(displayEvent(state)) + 1);
   const list = state.events.slice(start, start + 3);
-  $('upcoming').innerHTML = list.length ? list.map(e => isResurface(e) ? `<button class="upcoming-row is-resurface" data-open="${esc(e.id)}"><strong>Surfaçage</strong><span>${e.gameMinutes} min</span></button>` : `<button class="upcoming-row" data-open="${esc(e.id)}"><strong>${esc(eventName(e))}</strong>${e.zones.filter(z => z.enabled).map((z, k) => `<span>${letter(k)} · ${esc(teamName(z.teams[0]))} – ${esc(teamName(z.teams[1]))}</span>`).join('')}${eventErrors(e, state.teams).length ? '<em>À compléter</em>' : ''}</button>`).join('') : `<p class="muted">${state.events.length ? 'Fin du planning.' : 'Aucun créneau prévu (étape 2).'}</p>`;
+  $('upcoming').innerHTML = list.length ? list.map(e => isResurface(e) ? `<button class="upcoming-row is-resurface" data-open="${esc(e.id)}"><strong>${esc(eventName(e))}</strong><span>${e.gameMinutes} min</span></button>` : `<button class="upcoming-row" data-open="${esc(e.id)}"><strong>${esc(eventName(e))}</strong>${e.zones.filter(z => z.enabled).map((z, k) => `<span>${letter(k)} · ${esc(teamName(z.teams[0]))} – ${esc(teamName(z.teams[1]))}</span>`).join('')}${eventErrors(e, state.teams).length ? '<em>À compléter</em>' : ''}</button>`).join('') : `<p class="muted">${state.events.length ? 'Fin du planning.' : 'Aucun créneau prévu (étape 2).'}</p>`;
 }
 let lastPublic = '';
 function renderPublic() {
@@ -200,7 +211,7 @@ function renderPublic() {
   if (html !== lastPublic) { $('public-rink').innerHTML = html; lastPublic = html; }
   $('public-title').textContent = state.title;
   for (let i = 0; i < 2; i++) $('public-logo' + (i + 1)).innerHTML = state.logos[i] ? `<img src="${esc(state.logos[i])}" alt="">` : '';
-  $('public-event').textContent = state.live.phase === 'finished' ? 'Fin des matchs' : isResurface(e) && state.live.phase !== 'break' ? 'Surfaçage de la glace' : e ? eventName(e) : 'En attente';
+  $('public-event').textContent = state.live.phase === 'finished' ? 'Fin des matchs' : isResurface(e) && state.live.phase !== 'break' ? (e.label || 'Surfaçage de la glace') : e ? eventName(e) : 'En attente';
   $('public-next').textContent = state.live.phase === 'break' ? (isResurface(e) ? 'Ensuite : surfaçage' : 'Prochains matchs') : nextEvent() ? `${isResurface(e) ? 'Reprise' : 'À suivre'} : ${eventName(nextEvent())}` : '';
   updateClock();
 }
@@ -217,7 +228,7 @@ function render() {
   if (step === 1) renderSetup();
   if (step === 2) renderSchedule();
   if (step === 3) { const d = displayEvent(state); if (d) selectedId = d.id; renderUpcoming(); }
-  if (step > 1) renderPlacement();
+  if (step > 1) { renderDays(); renderPlacement(); }
   updateClock();
   restoreFocus(f);
 }
@@ -273,7 +284,7 @@ async function readImage(file, maxW = 512, maxH = 512) {
 }
 // Logo picker shared by team logos and the two tournament logos.
 let logoTarget = null;
-$('logo-grid').innerHTML = `<button class="logo-choice" data-src="assets/ffhg.png"><img src="assets/ffhg.png" alt=""><span>FFHG</span></button>` + CLUBS.map(f => `<button class="logo-choice" data-src="assets/${f}.png"><img src="assets/${f}.png" alt="" loading="lazy"><span>${esc(clubLabel(f))}</span></button>`).join('');
+$('logo-grid').innerHTML = `<button class="logo-choice" data-src="assets/ffhg.png"><img src="assets/ffhg.png" alt=""><span>FFHG</span></button>` + CLUBS.map(f => `<button class="logo-choice" data-src="assets/${f}.png"><img src="assets/${f}.png" alt="" loading="lazy"><span>${esc(clubLabel(f))}</span></button>`).join('') + NHL.map(f => `<button class="logo-choice" data-src="assets/nhl-${f}.png"><img src="assets/nhl-${f}.png" alt="" loading="lazy"><span>${esc(clubLabel(f))} (NHL)</span></button>`).join('');
 function setLogo(src) {
   if (!own() || !logoTarget) return;
   if (logoTarget === 'center') state.centerLogo = src;
@@ -295,7 +306,7 @@ $('team-list').onclick = e => {
   if (logo) openLogoPicker(logo, `Logo de ${teamName(logo)}`);
   if (remove && own()) {
     const t = team(remove), n = matchCount(remove);
-    const doIt = () => { const old = snapshot(); state.teams = state.teams.filter(x => x.id !== remove); for (const ev of state.events) for (const z of ev.zones) z.teams = z.teams.map(id => id === remove ? '' : id); commit(); toast(`Équipe supprimée : ${t.name}.`, old); };
+    const doIt = () => { const old = snapshot(); state.teams = state.teams.filter(x => x.id !== remove); for (const ev of allEvents()) for (const z of ev.zones) z.teams = z.teams.map(id => id === remove ? '' : id); commit(); toast(`Équipe supprimée : ${t.name}.`, old); };
     if (n) confirm(`Supprimer ${t.name} ?`, `<p>L’équipe sera retirée de ${n} match${n > 1 ? 's' : ''} ; sa place restera « À définir ».</p>`, 'Supprimer', doIt); else doIt();
   }
 };
@@ -334,7 +345,7 @@ $('bulk-form').onsubmit = e => {
   if (new Set(draftTeams.map(t => t.name.toLowerCase())).size < draftTeams.length) return toast('Chaque équipe doit avoir un nom différent (ex. : Rouen 1 et Rouen 2).');
   const old = snapshot();
   state.teams = clone(draftTeams);
-  for (const ev of state.events) for (const z of ev.zones) z.teams = z.teams.map(id => state.teams.some(t => t.id === id) ? id : '');
+  for (const ev of allEvents()) for (const z of ev.zones) z.teams = z.teams.map(id => state.teams.some(t => t.id === id) ? id : '');
   commit(); $('bulk-dialog').close(); toast('Équipes mises à jour dans tout le planning.', old);
 };
 
@@ -466,6 +477,31 @@ $('paste-form').onsubmit = e => {
   } catch (err) { toast(err.message); }
 };
 
+/* ---------- days ---------- */
+const dayName = (i = state.day) => state.days[i].label || `Jour ${i + 1}`;
+function showDay(i) {
+  pauseClock(); state.day = i; hornTrack = { id: null, k: 0 };
+  if (!state.live.eventId && state.events.length) loadEvent(state, state.events[0].id);
+  selectedId = displayEvent(state)?.id || state.events[0]?.id; commit();
+}
+$('day-tabs').onclick = e => {
+  const i = Number(e.target.closest('[data-day]')?.dataset.day); if (!Number.isInteger(i) || i === state.day || !own()) return;
+  const go = () => { showDay(i); toast(`${dayName()} : c’est ce jour qui passe sur l’écran public.`); };
+  if (state.live.running) confirm(`Passer à « ${dayName(i)} » ?`, `<p>Le chrono de « ${esc(dayName())} » est en marche : il sera arrêté. L’écran public affichera « ${esc(dayName(i))} ».</p>`, 'Changer de jour', go); else go();
+};
+$('add-day-btn').onclick = () => {
+  if (!own() || state.days.length >= 7) return;
+  const old = snapshot(); state.days.push(newDay(`Jour ${state.days.length + 1}`, state.settings)); showDay(state.days.length - 1);
+  toast(`${dayName()} ajouté : créez ses créneaux.`, old);
+};
+$('day-label').onchange = e => { if (!own()) return; state.days[state.day].label = e.target.value.trim().slice(0, 60); commit(); };
+$('day-label').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
+$('delete-day-btn').onclick = () => {
+  if (!own() || state.days.length < 2) return; const n = state.events.length;
+  confirm(`Supprimer « ${dayName()} » ?`, `<p>Ses ${n} ligne${n > 1 ? 's' : ''} de planning seront effacées. Les équipes sont conservées. Vous pourrez encore annuler juste après.</p>`, 'Supprimer ce jour',
+    () => { const old = snapshot(), name = dayName(), i = state.day; pauseClock(); state.day = Math.max(0, i - 1); state.days.splice(i, 1); showDay(state.day); toast(`Jour supprimé : ${name}.`, old); });
+};
+
 /* ---------- step 3: live ---------- */
 let audio;
 function horn() { if (!own()) return; audio ||= new Audio('assets/horn.mp3'); audio.currentTime = 0; audio.volume = .7; audio.play().catch(() => toast('La sirène ne sonne pas. Vérifiez le son de l’ordinateur et du navigateur.')); }
@@ -503,24 +539,36 @@ $('time-form').onsubmit = e => {
 /* ---------- files and display ---------- */
 function download(text, type, name) { const url = URL.createObjectURL(new Blob([text], { type })), a = document.createElement('a'); a.href = url; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
 $('files-btn').onclick = () => $('files-dialog').showModal();
-$('export-json').onclick = () => download(JSON.stringify(snapshot(), null, 2), 'application/json', 'tournoi-planning.json');
+const slug = x => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'tournoi';
+function exportConfig() { download(JSON.stringify(snapshot(), null, 1), 'application/json', `${slug(state.title)}.json`); }
+$('export-json').onclick = $('export-setup').onclick = exportConfig;
+async function fetchPreset() {
+  const r = await fetch(`${PRESET}?v=${VERSION}`, { cache: 'no-cache' });
+  if (!r.ok) throw Error('Configuration par défaut introuvable.');
+  return validate(await r.json());
+}
+function offerImport(data, what) {
+  pauseClock(data); $('files-dialog').close();
+  const games = data.days.reduce((n, d) => n + d.events.filter(e => !isResurface(e)).length, 0);
+  confirm(`${what} ?`, `<p><strong>${esc(data.title)}</strong> · ${data.teams.length} équipe${data.teams.length > 1 ? 's' : ''} · ${data.days.map(d => esc(d.label || 'Jour')).join(', ')} · ${games} créneau${games > 1 ? 'x' : ''}.<br>Le tournoi actuel sera remplacé (exportez-le avant si besoin). Le chrono sera arrêté.</p>`, 'Remplacer',
+    () => { const old = snapshot(); state = data; selectedId = displayEvent(state)?.id || state.events[0]?.id; commit(); toast('Configuration chargée.', old); });
+}
+$('load-preset').onclick = $('load-preset-setup').onclick = async () => { if (!own()) return; try { offerImport(await fetchPreset(), 'Charger le Tournoi des Petits Loups 2026'); } catch (err) { toast(err.message); } };
 $('export-tsv').onclick = () => {
-  const times = plannedTimes(state), clean = x => String(x).replace(/[\t\r\n]/g, ' ');
-  const rows = [['Créneau', 'Début', 'Fin', 'Jeu (min)', 'Pause (min)', 'Zone A · équipe 1', 'Zone A · équipe 2', 'Zone B · équipe 1', 'Zone B · équipe 2', 'Zone C · équipe 1', 'Zone C · équipe 2'],
-    ...state.events.map((e, i) => [eventName(e), minuteText(times[i].start), minuteText(times[i].end), e.gameMinutes, e.breakMinutes, ...e.zones.flatMap(z => z.enabled ? z.teams.map(id => id ? teamName(id) : '') : ['', ''])])];
+  const clean = x => String(x).replace(/[\t\r\n]/g, ' ');
+  const rows = [['Jour', 'Créneau', 'Début', 'Fin', 'Jeu (min)', 'Pause (min)', 'Zone A · équipe 1', 'Zone A · équipe 2', 'Zone B · équipe 1', 'Zone B · équipe 2', 'Zone C · équipe 1', 'Zone C · équipe 2']];
+  state.days.forEach((d, k) => { const times = plannedTimes(d); d.events.forEach((e, i) => rows.push([dayName(k), e.label || (isResurface(e) ? 'Surfaçage' : `Créneau ${d.events.slice(0, i + 1).filter(x => !isResurface(x)).length}`), minuteText(times[i].start), minuteText(times[i].end), e.gameMinutes, e.breakMinutes, ...e.zones.flatMap(z => z.enabled && !isResurface(e) ? z.teams.map(id => id ? teamName(id) : '') : ['', ''])])); });
   download('﻿' + rows.map(r => r.map(clean).join('\t')).join('\r\n'), 'text/tab-separated-values;charset=utf-8', 'tournoi-planning.tsv');
 };
 $('test-horn').onclick = horn;
 $('reset-btn-setup').onclick = $('reset-btn').onclick = () => { if (!own()) return; $('files-dialog').close(); confirm('Nouveau tournoi ?', '<p>Le titre, les logos, les équipes et tout le planning seront effacés. Vous pourrez encore annuler juste après.</p>', 'Tout effacer', () => { const old = snapshot(); state = initialState(); selectedId = null; commit(); setStep(1); toast('Tout est effacé.', old); }); };
-$('import-json').onclick = () => { if (own()) $('backup-file').click(); };
+$('import-json').onclick = $('import-setup').onclick = () => { if (own()) $('backup-file').click(); };
 $('backup-file').onchange = async e => {
   const f = e.target.files[0]; if (!f || !own()) return;
   try {
     if (f.size > 20000000) throw Error('Fichier trop lourd (20 Mo maximum).');
     let raw; try { raw = JSON.parse(await f.text()); } catch { throw Error('Ce fichier n’est pas une sauvegarde valide.'); }
-    const data = validate(raw); pauseClock(data); $('files-dialog').close();
-    confirm('Restaurer ce tournoi ?', `<p>${esc(data.title)} · ${data.events.length} créneau${data.events.length > 1 ? 'x' : ''} · ${data.teams.length} équipe${data.teams.length > 1 ? 's' : ''}.<br>Le tournoi actuel sera remplacé. Le chrono sera arrêté.</p>`, 'Restaurer',
-      () => { const old = snapshot(); state = data; selectedId = displayEvent(state)?.id || state.events[0]?.id; commit(); toast('Sauvegarde restaurée.', old); });
+    offerImport(validate(raw), 'Importer cette configuration');
   } catch (err) { toast(err.message); }
   e.target.value = '';
 };
@@ -543,7 +591,14 @@ if (publicMode) {
   if (isOwner) { pauseClock(); save(); }
   render(); updateOwnership();
   if (storageProblem) toast('Problème d’enregistrement dans ce navigateur : téléchargez ou restaurez une sauvegarde (menu Fichier).');
+  else if (firstRun && isOwner) fetchPreset().then(data => { if (!own() || state.teams.length || state.events.length) return; state = data; selectedId = state.events[0]?.id; commit(); }).catch(() => {});
 }
+async function checkVersion() {
+  if (publicMode || VERSION.startsWith('__')) return;
+  try { const v = (await (await fetch(`version.json?t=${Date.now()}`, { cache: 'no-store' })).json()).version; $('update-banner').hidden = !v || v === VERSION; } catch {}
+}
+$('reload-btn').onclick = () => location.reload();
+checkVersion(); setInterval(checkVersion, 120000);
 wake();
 setInterval(() => {
   if (!publicMode && isOwner) {

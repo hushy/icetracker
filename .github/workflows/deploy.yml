@@ -43,8 +43,16 @@ jobs:
       - name: Test tournament planner
         run: node --test tournoi/tests/model.test.mjs
 
-      - name: Add tournament planner (/tournoi/)
-        run: cp -r tournoi/app dist/tournoi
+      - name: Add tournament planner (/tournoi/ and /petits-loups/)
+        # Each deploy stamps the commit id into the file URLs (app.js?v=…), so browsers never mix old and new files,
+        # and writes version.json, which open pages poll to offer a reload.
+        run: |
+          V="${GITHUB_SHA::8}"
+          for d in tournoi petits-loups; do
+            cp -r tournoi/app "dist/$d"
+            sed -i "s/__VERSION__/$V/g" "dist/$d/index.html" "dist/$d/app.js"
+            printf '{"version":"%s"}\n' "$V" > "dist/$d/version.json"
+          done
       
       - name: Setup Pages
         uses: actions/configure-pages@v4

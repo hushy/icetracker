@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Planning et chrono d’un tournoi de hockey sur glace pour les jeunes.">
 <title>Régie du tournoi</title>
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style.css?v=__VERSION__">
 </head>
 <body class="step-1">
 <div id="admin">
@@ -22,6 +22,7 @@
       <button id="files-btn">Fichier</button>
     </div>
   </header>
+  <div id="update-banner" class="notice" hidden>Une nouvelle version de l’application est en ligne. Rechargez la page entre deux créneaux (le chrono s’arrête), puis l’écran public. <button id="reload-btn">Recharger</button></div>
   <div id="ownership" class="notice" hidden>La régie est ouverte dans une autre fenêtre : ici, vous pouvez seulement consulter. <button id="take-control">Prendre la main</button></div>
 
   <!-- Étape 1 -->
@@ -41,6 +42,7 @@
       <div id="team-list" class="team-list"></div>
       <form id="add-team-form" class="add-team"><input id="new-team" maxlength="60" placeholder="Nom de la nouvelle équipe" aria-label="Nouvelle équipe"><button class="primary" type="submit">Ajouter</button></form>
     </div>
+    <div class="card setup-files"><h2>Configuration complète</h2><p class="muted small">Un seul fichier contient tout : titre, logos, équipes, les jours et leur planning, réglages de sirène. Exportez-le pour le garder ou l’ouvrir sur un autre ordinateur.</p><div class="setup-file-actions"><button id="export-setup">Exporter la configuration</button><button id="import-setup">Importer une configuration</button><button id="load-preset-setup">Charger le Tournoi des Petits Loups 2026</button></div></div>
     <div class="next-step"><button id="reset-btn-setup" class="danger-text">Nouveau tournoi (tout effacer)</button><button class="primary" data-goto="2">Étape 2 : planning →</button></div>
   </section>
 
@@ -58,6 +60,7 @@
 
   <!-- Étapes 2 et 3 -->
   <section id="plan-page" class="page">
+    <div id="day-bar" class="day-bar"><div id="day-tabs" class="day-tabs" aria-label="Jours du tournoi"></div><div class="day-edit"><label class="inline-field">Nom du jour<input id="day-label" maxlength="60" data-focus="day-label"></label><button id="add-day-btn">+ Ajouter un jour</button><button id="delete-day-btn" class="danger-text">Supprimer ce jour</button></div></div>
     <div id="plan-toolbar" class="toolbar">
       <h1>Planning de la journée <span id="event-count"></span></h1>
       <div><label class="inline-field">Début<input id="plan-start" type="time" required></label><button id="day-btn">Créer les créneaux</button><button id="paste-btn">Coller depuis un tableur</button><button id="add-btn">Ajouter un créneau</button></div>
@@ -123,11 +126,11 @@
 <dialog id="confirm-dialog"><div class="dialog-heading"><h2 id="confirm-title"></h2><button type="button" data-close aria-label="Fermer">×</button></div><div id="confirm-body"></div><div class="dialog-footer"><button data-close>Annuler</button><button id="confirm-btn" class="primary">Confirmer</button></div></dialog>
 
 <dialog id="files-dialog"><div class="dialog-heading"><h2>Fichier</h2><button data-close aria-label="Fermer">×</button></div>
-  <div class="file-actions"><button id="export-json">Télécharger une sauvegarde</button><button id="import-json">Restaurer une sauvegarde</button><button id="export-tsv">Exporter le planning (tableur)</button><button id="test-horn">Tester la sirène</button><button id="reset-btn" class="danger-text">Nouveau tournoi (tout effacer)</button></div>
+  <div class="file-actions"><button id="export-json">Exporter la configuration (.json)</button><button id="import-json">Importer une configuration</button><button id="load-preset">Charger le Tournoi des Petits Loups 2026</button><button id="export-tsv">Exporter le planning (tableur)</button><button id="test-horn">Tester la sirène</button><button id="reset-btn" class="danger-text">Nouveau tournoi (tout effacer)</button></div>
   <input id="backup-file" type="file" accept="application/json" hidden>
-  <p class="hint">Tout est enregistré dans ce navigateur. Téléchargez une sauvegarde avant d’effacer les données du navigateur ou de changer d’ordinateur.</p></dialog>
+  <p class="hint">Tout est enregistré dans ce navigateur. Exportez la configuration avant d’effacer les données du navigateur ou de changer d’ordinateur.</p></dialog>
 
 <div id="toast" role="status" hidden></div>
-<script type="module" src="./app.js"></script>
+<script type="module" src="./app.js?v=__VERSION__"></script>
 </body>
 </html>

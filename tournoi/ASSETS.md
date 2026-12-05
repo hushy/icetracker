@@ -6,6 +6,10 @@ Initial assets retrieved 5 September 2026; wider Nord-Est club directory checked
 
 `dist/assets/ffhg.png` — Fédération Française de Hockey sur Glace shield, downloaded 28 November 2026 from https://www.hockeyfrance.com/wp-content/themes/ffhglace/assets/images/logo-ffhglace-carre-1.png (linked from the federation's Tournoi des Petites Crosses article). Used as the default centre-ice logo for an FFHG tournament; the mark belongs to the FFHG.
 
+## Team logos for the Tournoi des Petits Loups
+
+`app/assets/nhl-*.png` — the 12 NHL franchise logos used as team names in the Tournoi des Petits Loups 2026 (Montréal Ext. and Montréal Dom. share the Canadiens logo). Downloaded 5 December 2026 from the NHL's public logo server (`https://assets.nhle.com/logos/nhl/svg/<TEAM>_light.svg`), converted to PNG. These marks belong to the NHL and its clubs; they are used here only to identify the youth teams named after them, with no endorsement claimed.
+
 ## Club logos and directory
 
 The selector contains the 39 club pages linked by the [FFHG Zone Nord-Est directory](https://nord-est.ffhg.org/annuaire-clubs/). This covers the federation directory, not every independent leisure association, historical club, or age-category squad. Logos identify their respective clubs; no endorsement or ownership of these marks is claimed.
